@@ -34,7 +34,7 @@ HTML_TEMPLATE = """
         }
 
         h1 {
-            color: #667eea;
+            color: silver;
             font-size: 48px;
             margin: 0;
             animation: fadeIn 1s ease-in;
@@ -48,15 +48,18 @@ HTML_TEMPLATE = """
 </head>
 <body>
     <div class="container">
-        <h1>Adam</h1>
+        <h1>portabl</h1>
     </div>
 </body>
 </html>
 """
 
+visitor_count = 0
+
 def get_visitor_count():
-    # BUG: accessing undefined variable
-    return visitor_count + 1
+    global visitor_count
+    visitor_count += 1
+    return visitor_count
 
 @app.route('/')
 def home():
